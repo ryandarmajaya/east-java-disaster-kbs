@@ -1,0 +1,216 @@
+{
+ "Pacitan": [
+  "Ponorogo",
+  "Trenggalek"
+ ],
+ "Ponorogo": [
+  "Madiun",
+  "Magetan",
+  "Nganjuk",
+  "Pacitan",
+  "Trenggalek",
+  "Tulungagung"
+ ],
+ "Trenggalek": [
+  "Pacitan",
+  "Ponorogo",
+  "Tulungagung"
+ ],
+ "Tulungagung": [
+  "Blitar",
+  "Kediri",
+  "Nganjuk",
+  "Ponorogo",
+  "Trenggalek"
+ ],
+ "Blitar": [
+  "Kediri",
+  "KotaBlitar",
+  "Malang",
+  "Tulungagung"
+ ],
+ "Kediri": [
+  "Blitar",
+  "Jombang",
+  "KotaKediri",
+  "Malang",
+  "Nganjuk",
+  "Tulungagung"
+ ],
+ "Malang": [
+  "Batu",
+  "Blitar",
+  "Jombang",
+  "Kediri",
+  "KotaMalang",
+  "Lumajang",
+  "Mojokerto",
+  "Pasuruan",
+  "Probolinggo"
+ ],
+ "Lumajang": [
+  "Jember",
+  "Malang",
+  "Probolinggo"
+ ],
+ "Jember": [
+  "Banyuwangi",
+  "Bondowoso",
+  "Lumajang",
+  "Probolinggo"
+ ],
+ "Banyuwangi": [
+  "Bondowoso",
+  "Jember",
+  "Situbondo"
+ ],
+ "Bondowoso": [
+  "Banyuwangi",
+  "Jember",
+  "Probolinggo",
+  "Situbondo"
+ ],
+ "Situbondo": [
+  "Banyuwangi",
+  "Bondowoso",
+  "Probolinggo"
+ ],
+ "Probolinggo": [
+  "Bondowoso",
+  "Jember",
+  "KotaProbolinggo",
+  "Lumajang",
+  "Malang",
+  "Pasuruan",
+  "Situbondo"
+ ],
+ "Pasuruan": [
+  "Batu",
+  "KotaPasuruan",
+  "Malang",
+  "Mojokerto",
+  "Probolinggo",
+  "Sidoarjo"
+ ],
+ "Sidoarjo": [
+  "Gresik",
+  "Mojokerto",
+  "Pasuruan",
+  "Surabaya"
+ ],
+ "Mojokerto": [
+  "Batu",
+  "Gresik",
+  "Jombang",
+  "KotaMojokerto",
+  "Lamongan",
+  "Malang",
+  "Pasuruan",
+  "Sidoarjo"
+ ],
+ "Jombang": [
+  "Bojonegoro",
+  "Kediri",
+  "Lamongan",
+  "Malang",
+  "Mojokerto",
+  "Nganjuk"
+ ],
+ "Nganjuk": [
+  "Bojonegoro",
+  "Jombang",
+  "Kediri",
+  "Madiun",
+  "Ponorogo",
+  "Tulungagung"
+ ],
+ "Madiun": [
+  "Bojonegoro",
+  "KotaMadiun",
+  "Magetan",
+  "Nganjuk",
+  "Ngawi",
+  "Ponorogo"
+ ],
+ "Magetan": [
+  "KotaMadiun",
+  "Madiun",
+  "Ngawi",
+  "Ponorogo"
+ ],
+ "Ngawi": [
+  "Bojonegoro",
+  "Madiun",
+  "Magetan"
+ ],
+ "Bojonegoro": [
+  "Jombang",
+  "Lamongan",
+  "Madiun",
+  "Nganjuk",
+  "Ngawi",
+  "Tuban"
+ ],
+ "Tuban": [
+  "Bojonegoro",
+  "Lamongan"
+ ],
+ "Lamongan": [
+  "Bojonegoro",
+  "Gresik",
+  "Jombang",
+  "Mojokerto",
+  "Tuban"
+ ],
+ "Gresik": [
+  "Lamongan",
+  "Mojokerto",
+  "Sidoarjo",
+  "Surabaya"
+ ],
+ "Bangkalan": [
+  "Sampang"
+ ],
+ "Sampang": [
+  "Bangkalan",
+  "Pamekasan"
+ ],
+ "Pamekasan": [
+  "Sampang",
+  "Sumenep"
+ ],
+ "Sumenep": [
+  "Pamekasan"
+ ],
+ "KotaKediri": [
+  "Kediri"
+ ],
+ "KotaBlitar": [
+  "Blitar"
+ ],
+ "KotaMalang": [
+  "Malang"
+ ],
+ "KotaProbolinggo": [
+  "Probolinggo"
+ ],
+ "KotaPasuruan": [
+  "Pasuruan"
+ ],
+ "KotaMojokerto": [
+  "Mojokerto"
+ ],
+ "KotaMadiun": [
+  "Madiun",
+  "Magetan"
+ ],
+ "Surabaya": [
+  "Gresik",
+  "Sidoarjo"
+ ],
+ "Batu": [
+  "Malang",
+  "Mojokerto",
+  "Pasuruan"
+ ]
+}

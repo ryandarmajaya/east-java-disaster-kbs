@@ -1,0 +1,15 @@
+# Only api/, cypher/, and web/ are needed on Vercel
+archive/
+report/
+scripts/
+data/
+results/
+.impeccable/
+.vscode/
+.idea/
+.vercel/
+.venv/
+web/node_modules/
+web/dist/
+.env
+*.md
