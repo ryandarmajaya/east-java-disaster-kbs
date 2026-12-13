@@ -531,28 +531,32 @@ def daftar_kejadian(halaman: int = 1, per: int = 25, cari: str | None = None, wi
     halaman = max(1, halaman)
     where, p = _saring_kejadian(bulan_awal, bulan_akhir, tahun, jenis, wilayah, cari)
     pola = "MATCH (k:Kejadian)-[:TERJADI_DI]->(w:Kabupaten), (k)-[:BERJENIS]->(j:JenisBencana)"
-    total = baca(f"{pola}{where} RETURN count(k) AS n", **p)[0]["n"]
     arah = {"terbaru": "k.waktu DESC", "terlama": "k.waktu ASC",
             "korban": "k.meninggal + k.hilang DESC, k.waktu DESC"}.get(urut, "k.waktu DESC")
     dampak = ", ".join(f"{c}: k.{c}" for c in KOLOM_DAMPAK)
-    baris = baca(f"""
-        {pola}{where}
-        WITH k, w, j ORDER BY {arah} SKIP $lewati LIMIT $per
-        OPTIONAL MATCH (k)-[:PADA_MUSIM]->(m:Musim)
-        OPTIONAL MATCH (k)-[:DALAM_KONDISI]->(s:KondisiCuaca)
-        OPTIONAL MATCH (k)-[:DALAM_CUACA]->(c:CuacaMingguan)
-        OPTIONAL MATCH (j)-[:TERMASUK]->(g:KelompokBencana)
-        RETURN k.id AS id, k.waktu AS waktu, k.tahun AS tahun, k.bulan AS bulan, k.minggu AS minggu,
-               w.nama AS wilayah, w.kode AS kode_wilayah, j.nama AS jenis, g.nama AS kelompok,
-               k.nama_kejadian AS nama_kejadian, k.kode_jenis AS kode_jenis, k.jumlah AS jumlah,
-               m.nama AS musim, s.nama AS kondisi,
-               {{{dampak}}} AS dampak,
-               {{awal_minggu: c.awal_minggu, akhir_minggu: c.akhir_minggu, curah_hujan: c.curah_hujan,
+    hasil = baca(f"""
+        CALL () {{ {pola}{where} RETURN count(k) AS total }}
+        CALL () {{
+          {pola}{where}
+          WITH k, w, j ORDER BY {arah} SKIP $lewati LIMIT $per
+          OPTIONAL MATCH (k)-[:PADA_MUSIM]->(m:Musim)
+          OPTIONAL MATCH (k)-[:DALAM_KONDISI]->(s:KondisiCuaca)
+          OPTIONAL MATCH (k)-[:DALAM_CUACA]->(c:CuacaMingguan)
+          OPTIONAL MATCH (j)-[:TERMASUK]->(g:KelompokBencana)
+          WITH k, w, j, m, s, c, g ORDER BY {arah}
+          RETURN collect({{id: k.id, waktu: k.waktu, tahun: k.tahun, bulan: k.bulan, minggu: k.minggu,
+               wilayah: w.nama, kode_wilayah: w.kode, jenis: j.nama, kelompok: g.nama,
+               nama_kejadian: k.nama_kejadian, kode_jenis: k.kode_jenis, jumlah: k.jumlah,
+               musim: m.nama, kondisi: s.nama,
+               dampak: {{{dampak}}},
+               cuaca: {{awal_minggu: c.awal_minggu, akhir_minggu: c.akhir_minggu, curah_hujan: c.curah_hujan,
                  jam_hujan: c.jam_hujan, suhu_rata: c.suhu_rata, suhu_maks: c.suhu_maks, suhu_min: c.suhu_min,
                  angin_maks: c.angin_maks, hembusan_maks: c.hembusan_maks, hujan_1w: c.hujan_1w,
-                 hujan_2w: c.hujan_2w, hujan_4w: c.hujan_4w}} AS cuaca,
-               [(k)-[d:DITANDAI]->() | d.aturan] AS ditandai
-        ORDER BY {arah}""", lewati=(halaman - 1) * per, per=per, **p)
+                 hujan_2w: c.hujan_2w, hujan_4w: c.hujan_4w}},
+               ditandai: [(k)-[d:DITANDAI]->() | d.aturan]}}) AS baris
+        }}
+        RETURN total, baris""", lewati=(halaman - 1) * per, per=per, **p)[0]
+    total, baris = hasil["total"], hasil["baris"]
     return dict(total=total, halaman=halaman, per=per, baris=baris)
 
 

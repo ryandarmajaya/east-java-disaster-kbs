@@ -12,63 +12,63 @@ const tagKondisi = (v) => (v ? <span className={`tag k-${v.toLowerCase()}`}>{v}<
 
 const KOLOM = {
   R1: [
-    { kunci: 'waktu', label: 'Waktu', f: tgl, nowrap: true },
-    { kunci: 'jenis', label: 'Jenis bencana' },
-    { kunci: 'jumlah_wilayah', label: 'Wilayah', angka: true },
-    { kunci: 'catatan', label: 'Catatan', angka: true },
-    { kunci: 'total_bobot', label: 'Total bobot', angka: true },
+    { kunci: 'waktu', lebar: 176, label: 'Waktu', f: tgl, nowrap: true },
+    { kunci: 'jenis', lebar: 180, label: 'Jenis bencana' },
+    { kunci: 'jumlah_wilayah', lebar: 100, label: 'Wilayah', angka: true },
+    { kunci: 'catatan', lebar: 100, label: 'Catatan', angka: true },
+    { kunci: 'total_bobot', lebar: 130, label: 'Total bobot', angka: true },
     { kunci: 'wilayah', label: 'Kabupaten/kota', wilayah: true },
   ],
   R2: [
-    { kunci: 'jenis', label: 'Jenis bencana' },
-    { kunci: 'minggu', label: 'Awal minggu', nowrap: true },
-    { kunci: 'ukuran', label: 'Ukuran', angka: true },
+    { kunci: 'jenis', lebar: 200, label: 'Jenis bencana' },
+    { kunci: 'minggu', lebar: 140, label: 'Awal minggu', nowrap: true },
+    { kunci: 'ukuran', lebar: 100, label: 'Ukuran', angka: true },
     { kunci: 'wilayah', label: 'Anggota klaster', wilayah: true },
   ],
   R3: [
-    { kunci: 'waktu', label: 'Waktu', f: tgl, nowrap: true },
-    { kunci: 'wilayah', label: 'Wilayah', wilayah: true },
+    { kunci: 'waktu', lebar: 176, label: 'Waktu', f: tgl, nowrap: true },
+    { kunci: 'wilayah', lebar: 180, label: 'Wilayah', wilayah: true },
     { kunci: 'jenis', label: 'Jenis bencana' },
-    { kunci: 'meninggal', label: 'Meninggal', angka: true },
-    { kunci: 'hilang', label: 'Hilang', angka: true },
-    { kunci: 'rumah_rusak_berat', label: 'Rumah rusak berat', angka: true },
+    { kunci: 'meninggal', lebar: 110, label: 'Meninggal', angka: true },
+    { kunci: 'hilang', lebar: 90, label: 'Hilang', angka: true },
+    { kunci: 'rumah_rusak_berat', lebar: 170, label: 'Rumah rusak berat', angka: true },
     { kunci: 'alasan', label: 'Alasan' },
   ],
   R4: [
     { kunci: 'wilayah', label: 'Wilayah', wilayah: true },
     { kunci: 'jenis', label: 'Jenis bencana' },
     { kunci: 'musim', label: 'Musim', f: tagMusim },
-    { kunci: 'jumlah_tahun', label: 'Jumlah tahun', angka: true },
+    { kunci: 'jumlah_tahun', lebar: 140, label: 'Jumlah tahun', angka: true },
     { kunci: 'kelompok', label: 'Kelompok', f: tagKelompok },
   ],
   R5: [
-    { kunci: 'waktu', label: 'Waktu', f: tgl, nowrap: true },
+    { kunci: 'waktu', lebar: 176, label: 'Waktu', f: tgl, nowrap: true },
     { kunci: 'wilayah', label: 'Wilayah', wilayah: true },
     { kunci: 'jenis', label: 'Jenis bencana' },
-    { kunci: 'musim', label: 'Musim', f: tagMusim },
+    { kunci: 'musim', lebar: 150, label: 'Musim', f: tagMusim },
     { kunci: 'kondisi', label: 'Kondisi', f: tagKondisi },
-    { kunci: 'hujan_4_minggu_mm', label: 'Hujan 4 minggu (mm)', angka: true },
+    { kunci: 'hujan_4_minggu_mm', lebar: 190, label: 'Hujan 4 minggu (mm)', angka: true },
   ],
   R6: [
     { kunci: 'kelompok', label: 'Kelompok', f: tagKelompok },
     { kunci: 'wilayah', label: 'Wilayah', wilayah: true },
-    { kunci: 'banyak_catatan', label: 'Banyak catatan', angka: true },
-    { kunci: 'prioritas', label: 'Prioritas (R7)', f: (v) => (v ? <span className="tag prior">Prioritas</span> : '-'), teks: (v) => (v ? 'prioritas' : '') },
+    { kunci: 'banyak_catatan', lebar: 150, label: 'Banyak catatan', angka: true },
+    { kunci: 'prioritas', lebar: 150, label: 'Prioritas (R7)', f: (v) => (v ? <span className="tag prior">Prioritas</span> : '-'), teks: (v) => (v ? 'prioritas' : '') },
   ],
   R7: [
     { kunci: 'wilayah', label: 'Wilayah', wilayah: true },
     { kunci: 'kelompok', label: 'Kelompok', f: tagKelompok },
-    { kunci: 'catatan_kelompok', label: 'Catatan kelompok (R6)', angka: true },
-    { kunci: 'catatan_berdampak_besar', label: 'Berdampak besar (R3)', angka: true },
+    { kunci: 'catatan_kelompok', lebar: 200, label: 'Catatan kelompok (R6)', angka: true },
+    { kunci: 'catatan_berdampak_besar', lebar: 200, label: 'Berdampak besar (R3)', angka: true },
   ],
   R8: [
-    { kunci: 'wilayah', label: 'Wilayah', wilayah: true },
+    { kunci: 'wilayah', lebar: 180, label: 'Wilayah', wilayah: true },
     { kunci: 'jenis', label: 'Jenis bencana' },
     { kunci: 'musim', label: 'Menjelang musim', f: tagMusim },
-    { kunci: 'siaga_dalam', label: 'Siaga berikutnya', nowrap: true,
+    { kunci: 'siaga_dalam', lebar: 260, label: 'Siaga berikutnya', nowrap: true,
       f: (v, b) => <span title={`Bulan siaga: ${b.bulan_siaga.join(' dan ')}`}>{b.bulan_siaga_terdekat} <span className="jarak">{teksJarak(v)}</span></span>,
       teks: (v, b) => b.bulan_siaga.join(' ') },
-    { kunci: 'jumlah_tahun', label: 'Jumlah tahun (R4)', angka: true },
+    { kunci: 'jumlah_tahun', lebar: 170, label: 'Jumlah tahun (R4)', angka: true },
     { kunci: 'koordinasi', label: 'Koordinasi dengan', wilayah: true },
   ],
 }
@@ -456,13 +456,13 @@ export default function HalamanHasil({ kode: kodeMasuk, setKode, saringAwal, sta
               </div>
 
               <div className="tabel-bungkus">
-                <table>
+                <table className="tetap">
                   <thead>
                     <tr>
                       {kolom.map((c) => {
                         const aktif = urut?.kunci === c.kunci
                         return (
-                          <th key={c.kunci} className={c.angka ? 'kanan' : ''}
+                          <th key={c.kunci} className={c.angka ? 'kanan' : ''} style={c.lebar ? { width: c.lebar } : undefined}
                             aria-sort={aktif ? (urut.naik ? 'ascending' : 'descending') : 'none'}>
                             <button className="urut" onClick={() => ubahUrut(c)}>
                               {c.label}<IkonUrut arah={aktif ? (urut.naik ? 'naik' : 'turun') : ''} />
@@ -470,7 +470,7 @@ export default function HalamanHasil({ kode: kodeMasuk, setKode, saringAwal, sta
                           </th>
                         )
                       })}
-                      {kode === 'R1' && <th><span className="sr">Catatan asal</span></th>}
+                      {kode === 'R1' && <th style={{ width: 64 }}><span className="sr">Catatan asal</span></th>}
                     </tr>
                   </thead>
                   <tbody key={`${kode}-${halaman}-${urut ? urut.kunci + urut.naik : ''}`}>

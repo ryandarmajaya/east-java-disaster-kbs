@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { angka, api, kodeBps, kueri, nm } from '../api.js'
 import { Paging, PesanGalat, RangkaTabel, barisMasuk } from '../components.jsx'
 
@@ -66,12 +66,31 @@ export default function HalamanHistoris({ saringAwal, onBukaWilayah }) {
   }, [cariKetik])
   useEffect(() => { setHalaman(1); setBuka(null) }, [saring])
 
+  const simpanan = useRef(new Map())
+  const [memuat, setMemuat] = useState(false)
   useEffect(() => {
     let batal = false
+    const ambil = (h) => {
+      const k = kueri({ ...saring, halaman: h, per: PER })
+      if (!simpanan.current.has(k)) {
+        const janji = api(`/kejadian${k}`)
+        simpanan.current.set(k, janji)
+        janji.catch(() => simpanan.current.delete(k))
+      }
+      return simpanan.current.get(k)
+    }
     setGalat(null)
-    api(`/kejadian${kueri({ ...saring, halaman, per: PER })}`)
-      .then((d) => { if (!batal) setData({ ...d, kunci: Date.now() }) })
-      .catch((e) => { if (!batal) setGalat(e) })
+    setMemuat(true)
+    ambil(halaman)
+      .then((d) => {
+        if (batal) return
+        setData({ ...d, kunci: `${JSON.stringify(saring)}-${halaman}` })
+        setMemuat(false)
+        const n = Math.ceil(d.total / PER)
+        if (halaman < n) ambil(halaman + 1).catch(() => {})
+        if (halaman > 1) ambil(halaman - 1).catch(() => {})
+      })
+      .catch((e) => { if (!batal) { setGalat(e); setMemuat(false) } })
     return () => { batal = true }
   }, [saring, halaman])
 
@@ -139,13 +158,13 @@ export default function HalamanHistoris({ saringAwal, onBukaWilayah }) {
         <PesanGalat galat={galat} apa="Data historis" />
         {!data && !galat && <RangkaTabel kolom={8} baris={10} />}
         {data && (
-          <div className="tabel-bungkus">
-            <table className="tabel">
+          <div className={`tabel-bungkus ${memuat ? 'memuat' : ''}`} aria-busy={memuat}>
+            <table className="tabel tetap">
               <thead>
                 <tr>
-                  <th>Waktu</th><th>Kab/kota</th><th className="opsi">Jenis bencana</th>
-                  <th className="kanan">Meninggal</th><th className="kanan opsi">Hilang</th><th className="kanan opsi">Luka/sakit</th><th className="kanan opsi">Mengungsi</th>
-                  <th className="kanan opsi">Rumah rusak berat</th><th className="kanan opsi">Hujan 4 minggu</th><th><span className="sr">Rincian</span></th>
+                  <th className="l-waktu">Waktu</th><th>Kab/kota</th><th className="opsi">Jenis bencana</th>
+                  <th className="kanan l-104">Meninggal</th><th className="kanan opsi l-80">Hilang</th><th className="kanan opsi l-104">Luka/sakit</th><th className="kanan opsi l-112">Mengungsi</th>
+                  <th className="kanan opsi l-160">Rumah rusak berat</th><th className="kanan opsi l-140">Hujan 4 minggu</th><th className="l-64"><span className="sr">Rincian</span></th>
                 </tr>
               </thead>
               <tbody key={data.kunci}>

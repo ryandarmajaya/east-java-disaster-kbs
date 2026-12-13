@@ -73,6 +73,13 @@ main:focus { outline: none; }
 .kop-nav .pendek { display: none; }
 .historis .hanya-hp { display: none; }
 .historis .waktu { white-space: nowrap; }
+@media (min-width: 1280px) {
+  table.tetap { table-layout: fixed; }
+  table.tetap td { overflow-wrap: anywhere; }
+  .historis .l-waktu { width: 176px; } .historis .l-64 { width: 64px; } .historis .l-80 { width: 80px; }
+  .historis .l-104 { width: 104px; } .historis .l-112 { width: 112px; } .historis .l-140 { width: 140px; } .historis .l-160 { width: 160px; }
+}
+.tabel-bungkus.memuat tbody { opacity: 0.55; transition: opacity 120ms linear 150ms; }
 .historis .waktu span + span { margin-left: .4em; }
 .kop-nav button:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 
