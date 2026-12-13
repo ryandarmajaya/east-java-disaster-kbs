@@ -1133,6 +1133,8 @@ Sistem memakai Neo4j sebagai basis data graf, Cypher untuk memuat data dan menul
 
 // TODO: cantumkan versi Neo4j, APOC, Python, dan pustaka penghubung yang dipakai.
 
+Sistem juga dilengkapi antarmuka web berbasis FastAPI dan React yang dideploy di Vercel dan terhubung ke Neo4j AuraDB. Antarmuka ini dapat diakses pada #link("https://east-java-disaster-kbs-zeta.vercel.app/")[`https://east-java-disaster-kbs-zeta.vercel.app/`]. Tangkapan layarnya dimuat pada Lampiran A.9.
+
 == Pemuatan Data dan Basis Pengetahuan
 
 Sebelum dimuat ke Neo4j, data masukan diperiksa konsistensi dan kelengkapannya. Hasilnya ditunjukkan pada @tab-periksa.
@@ -2191,7 +2193,7 @@ Lampiran ini memuat enam tangkapan layar eksekusi langsung kueri evaluasi (`eval
 #pagebreak()
 #heading(level: 2, numbering: none)[A.9 Tangkapan Layar Antarmuka Web]
 
-Lampiran ini memuat tangkapan layar antarmuka web yang dibangun dengan FastAPI dan React di atas basis data graf Neo4j. Antarmuka terdiri atas empat halaman, yaitu Beranda, Data historis, Dasar pengetahuan, dan Hasil inferensi. Seluruh angka pada tangkapan layar dibaca langsung dari graf.
+Lampiran ini memuat tangkapan layar antarmuka web yang dibangun dengan FastAPI dan React di atas basis data graf Neo4j. Antarmuka dapat diakses pada #link("https://east-java-disaster-kbs-zeta.vercel.app/")[`https://east-java-disaster-kbs-zeta.vercel.app/`]. Antarmuka terdiri atas empat halaman, yaitu Beranda, Data historis, Dasar pengetahuan, dan Hasil inferensi. Seluruh angka pada tangkapan layar dibaca langsung dari graf.
 
 #figure(
   bingkai-eval("assets/web/01_pembuka.png"),
