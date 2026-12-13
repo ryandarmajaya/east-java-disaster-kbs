@@ -1,15 +1,15 @@
-# Only api/ and web/ are deployed on Vercel
-archive/
-report/
-scripts/
-data/
-results/
-.impeccable/
-.vscode/
-.idea/
-.vercel/
-.venv/
-web/node_modules/
-web/dist/
-.env
-*.md
+# Only api/ and web/ are deployed on Vercel (leading slash = repo root only)
+/archive/
+/report/
+/scripts/
+/data/
+/results/
+/.impeccable/
+/.vscode/
+/.idea/
+/.vercel/
+/.venv/
+/web/node_modules/
+/web/dist/
+/.env
+/*.md
