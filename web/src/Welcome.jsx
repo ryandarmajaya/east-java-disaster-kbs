@@ -24,7 +24,21 @@ export default function Sambutan({ sasaran, onSelesai }) {
     return jatim.features.map((f) => p(f))
   }, [])
 
-  useLayoutEffect(() => { tandai() }, [])
+  useLayoutEffect(() => {
+    tandai()
+    const h = judul.current
+    if (!h) return
+    const pas = () => {
+      h.style.fontSize = '76px'
+      const ruang = Math.min(880, document.documentElement.clientWidth - 32)
+      const lebar = h.scrollWidth
+      if (lebar > ruang) h.style.fontSize = `${Math.floor(76 * ruang / lebar * 10) / 10}px`
+    }
+    pas()
+    document.fonts?.ready.then(pas)
+    window.addEventListener('resize', pas)
+    return () => window.removeEventListener('resize', pas)
+  }, [])
 
   useEffect(() => {
     const akhiri = () => { if (!selesai.current) { selesai.current = true; onSelesai() } }
@@ -34,7 +48,7 @@ export default function Sambutan({ sasaran, onSelesai }) {
       if (pergi.current === null) return
       pergi.current = null
       const s = judul.current?.getBoundingClientRect()
-      const t = sasaran.current?.getBoundingClientRect()
+      const t = (sasaran.current?.firstElementChild || sasaran.current)?.getBoundingClientRect()
       if (lembut || !s || !t || !s.width) {
         lapis.current?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, fill: 'forwards' }).finished.then(akhiri, akhiri)
         return
