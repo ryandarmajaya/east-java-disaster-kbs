@@ -41,9 +41,11 @@ export default function Sambutan({ sasaran, onSelesai }) {
       }
       const ease = 'cubic-bezier(0.16, 1, 0.3, 1)'
       const skala = t.width / s.width
+      const zoom = s.width / (judul.current.offsetWidth || s.width) || 1
+      const dx = (t.left - s.left) / zoom, dy = (t.top - s.top) / zoom
       judul.current.animate([
         { transform: 'translate(0,0) scale(1)', color: 'var(--navy)' },
-        { transform: `translate(${t.left - s.left}px, ${t.top - s.top}px) scale(${skala})`, color: '#ffffff' },
+        { transform: `translate(${dx}px, ${dy}px) scale(${skala})`, color: '#ffffff' },
       ], { duration: 820, easing: ease, fill: 'forwards' })
       for (const el of [peta.current, lapis.current.querySelector('.sambutan-sub')]) {
         el?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 360, fill: 'forwards' })
