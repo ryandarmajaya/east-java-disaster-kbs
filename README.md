@@ -8,13 +8,13 @@ backend and a React web interface. The web interface is in Indonesian, matching 
 
 ```
 .
-├── api/                         FastAPI backend (Vercel Python function)
+├── api/                         FastAPI backend (Vercel service "api", public at /api)
 │   ├── index.py                 runs cypher/R*.cypher and the read-only queries for the UI
-│   └── requirements.txt         dependencies installed by Vercel
-├── cypher/
-│   ├── load_data.cypher         loads the data and knowledge base into Neo4j (6 steps)
-│   ├── R1.cypher ... R8.cypher  one query per inference rule
-│   └── view_results.cypher      queries for inspecting rule results
+│   ├── requirements.txt         dependencies installed by Vercel
+│   └── cypher/
+│       ├── load_data.cypher         loads the data and knowledge base into Neo4j (6 steps)
+│       ├── R1.cypher ... R8.cypher  one query per inference rule
+│       └── view_results.cypher      queries for inspecting rule results
 ├── data/
 │   ├── dibi_bnpb_with_weekly_weather.csv   DIBI BNPB + Open-Meteo weekly weather (5,804 rows, 39 columns)
 │   ├── tetangga_dibi.json                  neighbouring regencies/cities (38 regions, 69 pairs)
@@ -26,7 +26,7 @@ backend and a React web interface. The web interface is in Indonesian, matching 
 │   ├── run_rules.py             runs R1–R8 on Neo4j from the command line
 │   ├── neo4j_connection.py      shared Neo4j connection and Cypher file reader
 │   └── requirements.txt         dependencies for the scripts
-├── web/                         React 19 + Vite frontend
+├── web/                         React 19 + Vite frontend (Vercel service "web", public at /)
 │   └── src/
 │       ├── App.jsx, api.js, components.jsx, seasons.jsx, style.css
 │       ├── ChoroplethMap.jsx, Welcome.jsx
@@ -64,7 +64,7 @@ python scripts/load_aura.py              # data + knowledge base
 python scripts/run_rules.py              # all rules; or e.g. R3 R6 R7; --hapus deletes all results
 ```
 
-`load_aura.py` runs `cypher/load_data.cypher` with `LOAD CSV` replaced by batches of CSV rows,
+`load_aura.py` runs `api/cypher/load_data.cypher` with `LOAD CSV` replaced by batches of CSV rows,
 because AuraDB cannot read `file:///`. On a local Neo4j the Cypher file can also be run directly
 after copying the CSV files into the `import` folder. R7 uses the results of R3 and R6, and R8 uses
 R4 and R7. All queries use `MERGE`, so they are safe to re-run.
@@ -111,19 +111,20 @@ fonts and the page layout may shift slightly.
 ## Deploying to Vercel
 
 1. Import the repository into Vercel with the project folder as the Root Directory. `vercel.json`
-   already sets the build (`npm run build --prefix web`), the output directory (`web/dist`), and
-   the Python function `api/index.py` (bundled with `cypher/**`, 60 s max duration).
+   defines two services: `api` (FastAPI, `api/`) and `web` (Vite, `web/`, built to `web/dist`).
+   The Cypher files live in `api/cypher/` because a service only bundles its own root folder.
 2. In Project Settings > Environment Variables, add `NEO4J_URI`, `NEO4J_USERNAME`,
    `NEO4J_PASSWORD`, `NEO4J_DATABASE`, and `KUNCI_AKSES`.
-3. Deploy. All `/api/*` requests are rewritten to the FastAPI function; everything else is the
-   static React build (hash-based routing, so no SPA fallback is needed).
+3. Deploy. `/api/*` is routed to the `api` service, which receives the original `/api/...` path;
+   everything else goes to the `web` service. The browser calls `/api` directly, so the services
+   need no bindings. Run `vercel dev` to test both services together locally.
 
 Set `KUNCI_AKSES` on any public deployment: without it, anyone with the link can run rules and
 delete results. With it, write actions require the key (entered in the "Kunci akses" field in the
 UI), while reading results stays open.
 
-`.vercelignore` keeps `archive/`, `report/`, `scripts/`, and `data/` out of the upload; the
-function only needs `api/` and `cypher/`.
+`.vercelignore` keeps `archive/`, `report/`, `scripts/`, and `data/` out of the upload; only
+`api/` and `web/` are deployed.
 
 ## Archive
 
@@ -137,7 +138,7 @@ function only needs `api/` and `cypher/`.
 
 ## Notes
 
-- The queries in `cypher/` match Chapter III and Appendices A.4–A.5 of the report, and their
+- The queries in `api/cypher/` match Chapter III and Appendices A.4–A.5 of the report, and their
   results in Neo4j match the pandas script.
 - Relative thresholds (R2, R3, R4, R6, R7) use the third quartile of the data, so they change when
   the data changes.

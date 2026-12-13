@@ -1,4 +1,4 @@
-# Only api/, cypher/, and web/ are needed on Vercel
+# Only api/ and web/ are deployed on Vercel
 archive/
 report/
 scripts/

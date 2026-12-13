@@ -5,7 +5,7 @@ from pathlib import Path
 from neo4j import GraphDatabase
 
 PROYEK = Path(__file__).resolve().parent.parent
-CYPHER = PROYEK / "cypher"
+CYPHER = PROYEK / "api" / "cypher"
 
 
 def muat_env():

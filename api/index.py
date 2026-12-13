@@ -10,7 +10,7 @@ from neo4j import GraphDatabase
 from neo4j.exceptions import DriverError, Neo4jError
 
 PROYEK = Path(__file__).resolve().parent.parent
-CYPHER = PROYEK / "cypher"
+CYPHER = Path(__file__).resolve().parent / "cypher"
 
 
 def _muat_env():
